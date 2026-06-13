@@ -143,46 +143,6 @@ pip install -r requirements.txt
 
 ---
 
-## Quick Start
-
-```python
-from src.overset_mesh_analysis import ParametricDispensingStudy
-import numpy as np
-
-study = ParametricDispensingStudy(traverse_speed_mm_s=10.0)
-df = study.run_full_study(
-    flow_rates=np.array([2, 4, 6, 8]),        # mm³/s
-    viscosities=np.array([0.5, 1.0, 2.0]),    # Pa·s
-    diameters=np.array([0.3, 0.5, 0.8]),      # mm
-)
-print(df[["flow_rate_mm3_s", "bead_width_mm", "reynolds_number", "bead_quality_score"]])
-```
-
-```python
-from src.aerodynamics_analysis import AeroReferenceConditions, AerodynamicParametricStudy
-import numpy as np
-
-ref = AeroReferenceConditions(velocity_m_s=30.0, reference_area_m2=2.2)
-aero = AerodynamicParametricStudy(ref)
-df = aero.run_sweep(
-    velocities=np.array([20, 30, 40]),
-    yaw_angles=np.array([0, 5, 10, 15]),
-    ride_heights=np.array([100, 130, 160]),
-)
-print(df[["velocity_m_s", "yaw_deg", "Cd", "Cl", "L_D_ratio"]])
-```
-
----
-
-## Run the Demo
-
-```bash
-python examples/advanced_cfd_demo.py
-```
-
-Generates a 6-panel dashboard covering all three domains with parametric study results.
-
----
 
 ## Author
 
