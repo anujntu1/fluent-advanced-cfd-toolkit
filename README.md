@@ -133,17 +133,6 @@ for the complete pipeline implementation.
 
 ---
 
-## Installation
-
-```bash
-git clone https://github.com/anujntu1/fluent-advanced-cfd-toolkit.git
-cd fluent-advanced-cfd-toolkit
-pip install -r requirements.txt
-```
-
----
-
-
 ## Author
 
 **Anuj Chauhan, Ph.D.**  
